@@ -20,11 +20,11 @@
 """
 
 import argparse
-import itertools
 import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = os.path.join(PROJECT_ROOT, "bridge", "backtest_engine.py")
@@ -65,6 +65,23 @@ def run_batch(requests, engine_path=ENGINE, timeout=1800):
     return out
 
 
+def run_batch_parallel(requests, workers):
+    """把请求分片，用多个引擎进程并行跑（单进程是纯 python 循环，多核能线性加速）"""
+    workers = max(1, int(workers or 1))
+    if workers == 1 or len(requests) < workers * 2:
+        return run_batch(requests)
+    # 交错分片，避免某个进程全是慢标的
+    chunks = [[] for _ in range(workers)]
+    for i, r in enumerate(requests):
+        chunks[i % workers].append(r)
+    chunks = [c for c in chunks if c]
+    merged = {}
+    with ThreadPoolExecutor(max_workers=len(chunks)) as ex:
+        for part in ex.map(run_batch, chunks):
+            merged.update(part)
+    return merged
+
+
 def parse_grid(spec):
     """解析 --grid "ma_cross:fast=5,10;slow=20" 这种简写；不传则用默认网格"""
     if not spec:
@@ -98,6 +115,15 @@ def parse_grid(spec):
     return grid
 
 
+def median(vals):
+    vals = sorted(v for v in vals if isinstance(v, (int, float)))
+    if not vals:
+        return None
+    n = len(vals)
+    mid = n // 2
+    return vals[mid] if n % 2 else (vals[mid - 1] + vals[mid]) / 2.0
+
+
 def mean(vals):
     vals = [v for v in vals if isinstance(v, (int, float))]
     return sum(vals) / len(vals) if vals else None
@@ -109,7 +135,8 @@ def fmt(v, suffix=""):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--symbols", required=True)
+    ap.add_argument("--symbols", default="", help="逗号分隔；与 --universe-file 二选一")
+    ap.add_argument("--universe-file", default="", help="JSON 股票池文件，如 config/prescreen-universe.json")
     ap.add_argument("--start", default="2024-01-01")
     ap.add_argument("--end", default="")
     ap.add_argument("--grid", default="", help="如 'ma_cross:fast=5,10;slow=20,30|momentum:lookback=10'")
@@ -117,10 +144,17 @@ def main():
     ap.add_argument("--commission", type=float, default=0.0003)
     ap.add_argument("--slippage", type=float, default=0.001)
     ap.add_argument("--top", type=int, default=0, help="只打印前 N 名（0=全部）")
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1), help="并行引擎进程数")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
+    if not symbols and args.universe_file:
+        with open(args.universe_file, "r", encoding="utf-8") as f:
+            symbols = [str(s).strip() for s in (json.load(f).get("symbols") or []) if str(s).strip()]
+    if not symbols:
+        print("没有标的：用 --symbols 或 --universe-file")
+        return 2
     grid = parse_grid(args.grid)
     end_date = args.end or __import__("datetime").date.today().isoformat()
 
@@ -139,13 +173,14 @@ def main():
                         "symbols": [sym], "startDate": args.start, "endDate": end_date,
                         "initialCapital": args.capital,
                         "commission": args.commission, "slippage": args.slippage,
+                        "noPersist": True,
                     },
                 })
                 index.append((rid, stype, params, sym))
 
     print("预赛：{} 个组合（{} 策略 × {} 标的），区间 {}~{}".format(
         len(requests), len(grid), len(symbols), args.start, end_date))
-    results = run_batch(requests)
+    results = run_batch_parallel(requests, args.workers)
 
     # 按 (策略, 参数) 聚合跨标的的平均表现
     rows = {}
@@ -182,8 +217,16 @@ def main():
             "sharpe": mean([i["sharpeRatio"] for i in its]),
             "winRate": mean([i["winRate"] for i in its]),
             "trades": mean([i["totalTrades"] for i in its]),
+            # 正超额占比：比"平均超额"更能说明策略是否稳定（少数暴涨票会拉高均值）
+            "beatRate": mean([100.0 if (i["excessReturn"] or 0) > 0 else 0.0 for i in its]),
+            # 中位数：均值会被十倍股带偏（2019-2021 池内平均买入持有曾达 +918%），
+            # 判断"策略有没有价值"必须看中位数与跑赢率
+            "totalMedian": median([i["totalReturn"] for i in its]),
+            "benchmarkMedian": median([i["benchmarkReturn"] for i in its]),
+            "excessMedian": median([i["excessReturn"] for i in its]),
+            "items": its,
         })
-    table.sort(key=lambda r: (r["excess"] if r["excess"] is not None else -999), reverse=True)
+    table.sort(key=lambda r: (r["excessMedian"] if r["excessMedian"] is not None else -999), reverse=True)
 
     if args.json:
         print(json.dumps({"range": [args.start, end_date], "symbols": symbols,
@@ -194,15 +237,15 @@ def main():
     print("\n排名  策略            参数                                   标的  总收益   买入持有  超额    回撤    夏普   胜率    笔数")
     print("-" * 118)
     for i, r in enumerate(show, 1):
-        print("{:<5} {:<15} {:<38} {:<5} {:>7} {:>8} {:>7} {:>7} {:>6} {:>6} {:>5}".format(
+        print("{:<5} {:<15} {:<38} {:<5} {:>7} {:>8} {:>7} {:>6} {:>7} {:>6} {:>6} {:>5}".format(
             i, r["strategy"], json.dumps(r["params"], ensure_ascii=False)[:37], r["symbols"],
-            fmt(r["total"]), fmt(r["benchmark"]), fmt(r["excess"]), fmt(r["mdd"]),
+            fmt(r["excessMedian"]), fmt(r["totalMedian"]), fmt(r["benchmarkMedian"]), fmt(r["beatRate"]), fmt(r["mdd"]),
             fmt(r["sharpe"]), fmt(r["winRate"]), "-" if r["trades"] is None else "{:.0f}".format(r["trades"])))
     if failures:
         print("\n失败 {} 个：".format(len(failures)))
         for f in failures[:5]:
             print("  {} {} {} -> {}".format(f[0], f[1], f[2], f[3]))
-    print("\n注：超额 = 策略收益 − 同期买入持有收益；绝对收益主要反映标的自身涨跌，不用于排名。")
+    print("\n注：全部为中位数口径；中位超额 = 策略收益 − 同期同标的买入持有。均值不用来排名（少数十倍股会带偏）。")
     return 0
 
 

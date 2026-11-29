@@ -192,24 +192,50 @@ def fetch_real_bars(symbol, start_date, end_date, dividend_type="front_ratio", p
 # ----------------------------------------------------------------------
 # 回测引擎
 # ----------------------------------------------------------------------
+# 股票名称缓存 + QMT 可用性探针
+#
+# 为什么必须缓存：`xtdata.connect(port=...)` 在 QMT 未运行时每次都要等连接超时
+# （秒级）。回测引擎是「一次进程跑多个请求」的，如果不缓存，每个回测都白等一次超时 ——
+# 批量跑参数网格时（预赛 120 个组合）这就是十几分钟的开销，全部来自查名字。
+_XT_NAME_CACHE = {}
+_QMT_PROBE = {"done": False, "ok": False}
+
+
 def _fetch_stock_name(symbol):
     """Fetch stock display name via xtquant; fall back to the code itself on failure."""
+    if symbol in _XT_NAME_CACHE:
+        return _XT_NAME_CACHE[symbol]
+
     xt_code = _to_xtcode(symbol)
     custom_path = os.environ.get("XTQUANT_PATH", "")
     if custom_path and custom_path not in sys.path:
         sys.path.insert(0, custom_path)
+
+    if not _QMT_PROBE["done"]:
+        try:
+            from xtquant import xtdata  # noqa: F401
+            try:
+                port = int(os.environ.get("QMT_PORT", "58610"))
+                xtdata.connect(port=port)
+            except Exception:
+                pass
+            _QMT_PROBE["ok"] = True
+        except Exception:
+            _QMT_PROBE["ok"] = False
+        _QMT_PROBE["done"] = True
+
+    if not _QMT_PROBE["ok"]:
+        _XT_NAME_CACHE[symbol] = symbol
+        return symbol
+
     try:
         from xtquant import xtdata
-        try:
-            port = int(os.environ.get("QMT_PORT", "58610"))
-            xtdata.connect(port=port)
-        except Exception:
-            pass
         info = xtdata.get_instrument_detail(xt_code) or {}
-        name = info.get("InstrumentName", "")
-        return name if name else symbol
+        name = info.get("InstrumentName", "") or symbol
     except Exception:
-        return symbol
+        name = symbol
+    _XT_NAME_CACHE[symbol] = name
+    return name
 
 
 def _resolve_strategy_type(strategy_type, strategy_params):

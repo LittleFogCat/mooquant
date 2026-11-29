@@ -55,6 +55,7 @@ data/strategies/user/*
 data/calendar/
 data/reports/
 data/executor/
+data/prescreen/
 data/*.lock
 
 # Model artifacts (binary weights)

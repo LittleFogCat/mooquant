@@ -170,6 +170,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--symbols", default="", help="逗号分隔，如 sh601288,sz000001")
     ap.add_argument("--universe", type=int, default=0, help="从本地列表取前 N 只")
+    ap.add_argument("--universe-file", default="", help="JSON 股票池文件（如 config/prescreen-universe.json）")
     ap.add_argument("--source", choices=["eastmoney", "tdx"], default="eastmoney")
     ap.add_argument("--tdx-root", default=r"D:\zd_pazq_hy")
     ap.add_argument("--start", default="2023-01-01")
@@ -180,6 +181,9 @@ def main():
     args = ap.parse_args()
 
     symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
+    if not symbols and args.universe_file:
+        with open(args.universe_file, "r", encoding="utf-8") as f:
+            symbols = [str(s).strip() for s in (json.load(f).get("symbols") or []) if str(s).strip()]
     if not symbols and args.universe:
         symbols = pick_universe(args.universe, args.start)
     if not symbols:
