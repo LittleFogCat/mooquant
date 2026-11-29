@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """mookquant * 回测运行器（命令行，供「预赛」批量筛选使用）
 
 不依赖 Electron/QMT：数据走 `bridge/db.py` 的 SQLite 缓存
