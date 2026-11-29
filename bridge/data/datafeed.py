@@ -101,7 +101,7 @@ def validate_bars(bars, symbol="", period="1d"):
     if zero_price:
         problems.append("{}: {}/{} 根bar价格缺失或<=0".format(symbol, zero_price, n))
     if bad_ohlc:
-        problems.append("{}: {}/{} 根bar OHLC 交叉（high<low 等）".format(symbol, bad_ohlc))
+        problems.append("{}: {}/{} 根bar OHLC 交叉（high<low 等）".format(symbol, bad_ohlc, n))
 
     # 停牌长缺口：日线下相邻 bar 间隔 >15 个自然日视为可疑（长假+停牌）；
     # 分钟线跳过（午休/停牌天然有洞）
@@ -236,6 +236,34 @@ def _df_to_bars(df):
     return bars
 
 
+def _cache_covers(cached, start_date, end_date, tolerance_days=10):
+    """缓存是否覆盖请求区间（两端都留容差）。
+
+    为什么两端都要容差：用户在下拉框里选的是**日历日**，而缓存里只有交易日。
+    - 起始侧：选 1 月 1 日/周末/长假首日时，第一根 bar 会晚于 start_date；
+    - 结束侧：选"今天"（周末/节假日）时，最后一根 bar 会早于 end_date。
+    严格要求的话，这两种情况都会让整段缓存被判为"不完整"而回落 xtquant ——
+    在没有 QMT 的机器上直接表现为「明明有缓存却报无数据」。
+    容差取 10 天（覆盖春节/国庆），超过则视为缓存确实过期。
+    """
+    if not cached:
+        return False
+    first = str(cached[0].get("date", ""))[:10]
+    last = str(cached[-1].get("date", ""))[:10]
+    try:
+        from datetime import datetime
+        fmt = "%Y-%m-%d"
+        if first > start_date:
+            if (datetime.strptime(first, fmt).date() - datetime.strptime(start_date, fmt).date()).days > tolerance_days:
+                return False
+        if last < end_date:
+            if (datetime.strptime(end_date, fmt).date() - datetime.strptime(last, fmt).date()).days > tolerance_days:
+                return False
+        return True
+    except Exception:
+        return first <= start_date and last >= end_date
+
+
 def fetch_bars(symbol, period="1d", count=None, start_date=None, end_date=None,
                dividend_type="front_ratio", use_cache=True, validate=True):
     """获取K线（统一口径入口）。
@@ -270,7 +298,7 @@ def fetch_bars(symbol, period="1d", count=None, start_date=None, end_date=None,
         if start_date and end_date:
             cached = db_cache.query_bars_by_date(xt_code, fetch_period, start_date, end_date,
                                                  dividend_type, spec_version=DATA_SPEC_VERSION)
-            if cached and cached[0]["date"][:10] <= start_date and cached[-1]["date"][:10] >= end_date:
+            if cached and _cache_covers(cached, start_date, end_date):
                 return _aggregate(cached, period), "cache"
         else:
             # count 模式：取缓存最近 count 根（可能不足，继续走 xtquant 补全）
