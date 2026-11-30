@@ -234,7 +234,7 @@ def main():
         return 0
 
     show = table[: args.top] if args.top else table
-    print("\n排名  策略            参数                                   标的  总收益   买入持有  超额    回撤    夏普   胜率    笔数")
+    print("\n排名  策略            参数                                   标的  中位超额  中位收益  中位持有  跑赢率  回撤    夏普   胜率    笔数")
     print("-" * 118)
     for i, r in enumerate(show, 1):
         print("{:<5} {:<15} {:<38} {:<5} {:>7} {:>8} {:>7} {:>6} {:>7} {:>6} {:>6} {:>5}".format(

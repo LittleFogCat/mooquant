@@ -73,7 +73,7 @@ def to_secid(symbol):
 
 # ---------------------------------------------------------------- 数据源：东财
 
-def fetch_eastmoney(symbol, limit=5000, timeout=15):
+def fetch_eastmoney(symbol, limit=5000, timeout=15, retries=3):
     """拉取前复权日线（fqt=1），返回 bars（未按日期过滤）"""
     secid = to_secid(symbol)
     if not secid:
@@ -85,10 +85,21 @@ def fetch_eastmoney(symbol, limit=5000, timeout=15):
         "fields2": "f51,f52,f53,f54,f55,f56,f57,f58",
         "_": int(time.time() * 1000),
     })
-    req = urllib.request.Request(HISTORY_URL + "?" + query, headers={"User-Agent": UA,
-                                                                    "Referer": "https://quote.eastmoney.com/"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    last_err = None
+    payload = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(HISTORY_URL + "?" + query, headers={
+                "User-Agent": UA, "Referer": "https://quote.eastmoney.com/"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as e:
+            last_err = e
+            # 反爬常见表现是直接断连，退避后重试
+            time.sleep(1.0 * (attempt + 1))
+    if payload is None:
+        raise RuntimeError("东财日线请求失败（重试 {} 次）: {}".format(retries, last_err))
     klines = ((payload or {}).get("data") or {}).get("klines") or []
     bars = []
     for line in klines:
@@ -178,6 +189,7 @@ def main():
     ap.add_argument("--limit", type=int, default=5000, help="每只最多取多少根")
     ap.add_argument("--sleep", type=float, default=0.25, help="每次请求间隔（秒），防 112 频控")
     ap.add_argument("--dry-run", action="store_true", help="只取数打印，不写库")
+    ap.add_argument("--skip-existing", action="store_true", help="缓存里已覆盖到目标区间的标的跳过")
     args = ap.parse_args()
 
     symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
@@ -207,6 +219,12 @@ def main():
                 fail += 1
                 continue
             code = to_xtcode(sym)
+            if args.skip_existing and not args.dry_run:
+                latest = db_cache.get_latest_date(code, "1d", DIVIDEND_TYPE)
+                if latest and latest >= bars[-1]["date"] and bars[0]["date"] >= args.start:
+                    print("[{}/{}] {} 已有数据（{}~{}），跳过".format(i, len(symbols), sym, bars[0]["date"], latest))
+                    ok += 1
+                    continue
             if args.dry_run:
                 print("[{}/{}] {} 取到 {} 根 {}~{}".format(
                     i, len(symbols), sym, len(bars), bars[0]["date"], bars[-1]["date"]))

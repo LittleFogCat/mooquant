@@ -1,0 +1,945 @@
+{
+  "name": "预赛股票池 · smallcap（已入库子集）",
+  "note": "中小盘（流通市值 8~80 亿），主板，排除 ST；按成交额降序取前 150 只。当前时点快照，回测历史存在幸存者偏差，仅用于策略横向比较。 仅保留本地已入库的标的（东财反爬限流，未全量导入）。",
+  "createdAt": "2026-11-30",
+  "preset": "smallcap",
+  "symbols": [
+    "sz002086",
+    "sz002148",
+    "sh600127",
+    "sz002771",
+    "sh603960",
+    "sh600467",
+    "sz002584",
+    "sz002980",
+    "sz002651",
+    "sh603278",
+    "sh601091",
+    "sz002119",
+    "sh600156",
+    "sh600261",
+    "sh600227",
+    "sh601599",
+    "sh600280",
+    "sh603459",
+    "sh600371",
+    "sh603687",
+    "sh603666",
+    "sz002520",
+    "sz002165",
+    "sh600327",
+    "sz002042",
+    "sz001219",
+    "sz001330",
+    "sz002425",
+    "sz000533",
+    "sz002173",
+    "sz002194",
+    "sz002297",
+    "sz000712",
+    "sh600121",
+    "sz000521"
+  ],
+  "detail": [
+    {
+      "symbol": "sz002086",
+      "name": "东方海洋",
+      "capYi": 71.8,
+      "turnover": 40.37
+    },
+    {
+      "symbol": "sz002148",
+      "name": "北纬科技",
+      "capYi": 49.7,
+      "turnover": 47.26
+    },
+    {
+      "symbol": "sh600127",
+      "name": "金健米业",
+      "capYi": 62.3,
+      "turnover": 35.23
+    },
+    {
+      "symbol": "sz002771",
+      "name": "真视通",
+      "capYi": 39.4,
+      "turnover": 48.93
+    },
+    {
+      "symbol": "sh603960",
+      "name": "克来机电",
+      "capYi": 62,
+      "turnover": 28.21
+    },
+    {
+      "symbol": "sh600467",
+      "name": "好当家",
+      "capYi": 61.1,
+      "turnover": 28.01
+    },
+    {
+      "symbol": "sz002584",
+      "name": "西陇科学",
+      "capYi": 43.9,
+      "turnover": 34.31
+    },
+    {
+      "symbol": "sz002980",
+      "name": "华盛昌",
+      "capYi": 73.9,
+      "turnover": 19.33
+    },
+    {
+      "symbol": "sh600814",
+      "name": "杭州解百",
+      "capYi": 73.9,
+      "turnover": 18.61
+    },
+    {
+      "symbol": "sz003040",
+      "name": "楚天龙",
+      "capYi": 59.4,
+      "turnover": 21.3
+    },
+    {
+      "symbol": "sz002548",
+      "name": "金新农",
+      "capYi": 42.2,
+      "turnover": 30.61
+    },
+    {
+      "symbol": "sz002651",
+      "name": "利君股份",
+      "capYi": 57.3,
+      "turnover": 22.19
+    },
+    {
+      "symbol": "sh603278",
+      "name": "大业股份",
+      "capYi": 45.7,
+      "turnover": 27.72
+    },
+    {
+      "symbol": "sh601188",
+      "name": "龙江交通",
+      "capYi": 55.6,
+      "turnover": 21.8
+    },
+    {
+      "symbol": "sh603887",
+      "name": "城地香江",
+      "capYi": 59.2,
+      "turnover": 19.99
+    },
+    {
+      "symbol": "sh601091",
+      "name": "沈鼓集团",
+      "capYi": 39.1,
+      "turnover": 29.12
+    },
+    {
+      "symbol": "sz002119",
+      "name": "康强电子",
+      "capYi": 74.8,
+      "turnover": 14.35
+    },
+    {
+      "symbol": "sh600156",
+      "name": "华升股份",
+      "capYi": 42.5,
+      "turnover": 25.5
+    },
+    {
+      "symbol": "sz002865",
+      "name": "钧达股份",
+      "capYi": 75.7,
+      "turnover": 14.28
+    },
+    {
+      "symbol": "sh600261",
+      "name": "阳光照明",
+      "capYi": 55.8,
+      "turnover": 19.19
+    },
+    {
+      "symbol": "sh605058",
+      "name": "澳弘电子",
+      "capYi": 67,
+      "turnover": 16.02
+    },
+    {
+      "symbol": "sh603366",
+      "name": "日出东方",
+      "capYi": 77.8,
+      "turnover": 13.68
+    },
+    {
+      "symbol": "sh600227",
+      "name": "赤天化",
+      "capYi": 46,
+      "turnover": 22.88
+    },
+    {
+      "symbol": "sh603324",
+      "name": "盛剑科技",
+      "capYi": 55.8,
+      "turnover": 18.57
+    },
+    {
+      "symbol": "sz000993",
+      "name": "闽东电力",
+      "capYi": 52.8,
+      "turnover": 18.37
+    },
+    {
+      "symbol": "sh601599",
+      "name": "浙文影业",
+      "capYi": 46.3,
+      "turnover": 20.83
+    },
+    {
+      "symbol": "sh601086",
+      "name": "国芳集团",
+      "capYi": 76.7,
+      "turnover": 12.15
+    },
+    {
+      "symbol": "sz002843",
+      "name": "泰嘉股份",
+      "capYi": 41.2,
+      "turnover": 22.08
+    },
+    {
+      "symbol": "sz002343",
+      "name": "慈文传媒",
+      "capYi": 35.2,
+      "turnover": 25.99
+    },
+    {
+      "symbol": "sh600280",
+      "name": "中央商场",
+      "capYi": 39.3,
+      "turnover": 22.75
+    },
+    {
+      "symbol": "sh603459",
+      "name": "红板科技",
+      "capYi": 48.7,
+      "turnover": 18.14
+    },
+    {
+      "symbol": "sh600371",
+      "name": "万向德农",
+      "capYi": 35.9,
+      "turnover": 23.88
+    },
+    {
+      "symbol": "sz002141",
+      "name": "贤丰控股",
+      "capYi": 51.3,
+      "turnover": 16.22
+    },
+    {
+      "symbol": "sh603687",
+      "name": "大胜达",
+      "capYi": 77.4,
+      "turnover": 10.13
+    },
+    {
+      "symbol": "sh600666",
+      "name": "奥瑞德",
+      "capYi": 77.4,
+      "turnover": 10.25
+    },
+    {
+      "symbol": "sh603666",
+      "name": "亿嘉和",
+      "capYi": 68,
+      "turnover": 11.72
+    },
+    {
+      "symbol": "sz002520",
+      "name": "日发精机",
+      "capYi": 51.5,
+      "turnover": 15.43
+    },
+    {
+      "symbol": "sz002172",
+      "name": "澳洋健康",
+      "capYi": 40.7,
+      "turnover": 18.96
+    },
+    {
+      "symbol": "sh603598",
+      "name": "引力传媒",
+      "capYi": 54.2,
+      "turnover": 14.44
+    },
+    {
+      "symbol": "sh600408",
+      "name": "安泰集团",
+      "capYi": 39.2,
+      "turnover": 19.76
+    },
+    {
+      "symbol": "sz002724",
+      "name": "海洋王",
+      "capYi": 55.7,
+      "turnover": 13.78
+    },
+    {
+      "symbol": "sz002165",
+      "name": "红 宝 丽",
+      "capYi": 49.8,
+      "turnover": 14.97
+    },
+    {
+      "symbol": "sh600327",
+      "name": "大东方",
+      "capYi": 42.6,
+      "turnover": 17.36
+    },
+    {
+      "symbol": "sz001232",
+      "name": "嘉立创",
+      "capYi": 79.7,
+      "turnover": 9.22
+    },
+    {
+      "symbol": "sh603931",
+      "name": "格林达",
+      "capYi": 65,
+      "turnover": 11.19
+    },
+    {
+      "symbol": "sz002042",
+      "name": "华孚时尚",
+      "capYi": 73.3,
+      "turnover": 9.64
+    },
+    {
+      "symbol": "sz001219",
+      "name": "青岛食品",
+      "capYi": 34.2,
+      "turnover": 20.97
+    },
+    {
+      "symbol": "sz001330",
+      "name": "博纳影业",
+      "capYi": 66.3,
+      "turnover": 10.76
+    },
+    {
+      "symbol": "sh600838",
+      "name": "上海九百",
+      "capYi": 36.3,
+      "turnover": 19.13
+    },
+    {
+      "symbol": "sz002009",
+      "name": "天奇股份",
+      "capYi": 58.6,
+      "turnover": 12.1
+    },
+    {
+      "symbol": "sh600567",
+      "name": "山鹰国际",
+      "capYi": 67.6,
+      "turnover": 10.12
+    },
+    {
+      "symbol": "sz002580",
+      "name": "圣阳股份",
+      "capYi": 71.9,
+      "turnover": 9.42
+    },
+    {
+      "symbol": "sh603175",
+      "name": "超颖电子",
+      "capYi": 66.8,
+      "turnover": 10.2
+    },
+    {
+      "symbol": "sz000859",
+      "name": "国风新材",
+      "capYi": 73.1,
+      "turnover": 9.1
+    },
+    {
+      "symbol": "sz002425",
+      "name": "凯撒文化",
+      "capYi": 30.8,
+      "turnover": 21.33
+    },
+    {
+      "symbol": "sz000533",
+      "name": "顺钠股份",
+      "capYi": 65.8,
+      "turnover": 9.96
+    },
+    {
+      "symbol": "sz002361",
+      "name": "神剑股份",
+      "capYi": 70.7,
+      "turnover": 9.26
+    },
+    {
+      "symbol": "sz002173",
+      "name": "创新医疗",
+      "capYi": 66.2,
+      "turnover": 9.86
+    },
+    {
+      "symbol": "sz000819",
+      "name": "岳阳兴长",
+      "capYi": 52.3,
+      "turnover": 12.46
+    },
+    {
+      "symbol": "sz001246",
+      "name": "力勤资源",
+      "capYi": 41.8,
+      "turnover": 14.89
+    },
+    {
+      "symbol": "sh600693",
+      "name": "东百集团",
+      "capYi": 70.8,
+      "turnover": 8.7
+    },
+    {
+      "symbol": "sz002194",
+      "name": "武汉凡谷",
+      "capYi": 50.2,
+      "turnover": 12.17
+    },
+    {
+      "symbol": "sz002272",
+      "name": "川润股份",
+      "capYi": 49.6,
+      "turnover": 12.12
+    },
+    {
+      "symbol": "sz002297",
+      "name": "博云新材",
+      "capYi": 77.1,
+      "turnover": 7.75
+    },
+    {
+      "symbol": "sz000798",
+      "name": "中水渔业",
+      "capYi": 32.5,
+      "turnover": 18.56
+    },
+    {
+      "symbol": "sz000712",
+      "name": "锦龙股份",
+      "capYi": 71.7,
+      "turnover": 8.24
+    },
+    {
+      "symbol": "sz002144",
+      "name": "宏达高科",
+      "capYi": 16.6,
+      "turnover": 36.73
+    },
+    {
+      "symbol": "sh603636",
+      "name": "南威软件",
+      "capYi": 45.9,
+      "turnover": 12.6
+    },
+    {
+      "symbol": "sz000759",
+      "name": "中百集团",
+      "capYi": 36.1,
+      "turnover": 16.04
+    },
+    {
+      "symbol": "sh600354",
+      "name": "敦煌种业",
+      "capYi": 37.4,
+      "turnover": 15.33
+    },
+    {
+      "symbol": "sz002190",
+      "name": "成飞集成",
+      "capYi": 79.6,
+      "turnover": 7.07
+    },
+    {
+      "symbol": "sz002298",
+      "name": "中电鑫龙",
+      "capYi": 56.8,
+      "turnover": 9.95
+    },
+    {
+      "symbol": "sh603990",
+      "name": "麦迪科技",
+      "capYi": 63.5,
+      "turnover": 8.9
+    },
+    {
+      "symbol": "sz002578",
+      "name": "闽发铝业",
+      "capYi": 35.8,
+      "turnover": 15.76
+    },
+    {
+      "symbol": "sh603131",
+      "name": "上海沪工",
+      "capYi": 49,
+      "turnover": 11.44
+    },
+    {
+      "symbol": "sh605018",
+      "name": "长华集团",
+      "capYi": 65.3,
+      "turnover": 8.62
+    },
+    {
+      "symbol": "sz000635",
+      "name": "英 力 特",
+      "capYi": 30.7,
+      "turnover": 18.16
+    },
+    {
+      "symbol": "sz001399",
+      "name": "惠科股份",
+      "capYi": 67.2,
+      "turnover": 8.26
+    },
+    {
+      "symbol": "sz000510",
+      "name": "新金路",
+      "capYi": 52.1,
+      "turnover": 10.61
+    },
+    {
+      "symbol": "sh603011",
+      "name": "合锻智能",
+      "capYi": 78.9,
+      "turnover": 6.87
+    },
+    {
+      "symbol": "sz002199",
+      "name": "东晶电子",
+      "capYi": 28.8,
+      "turnover": 18.64
+    },
+    {
+      "symbol": "sz001381",
+      "name": "皇冠新材",
+      "capYi": 16.1,
+      "turnover": 33.72
+    },
+    {
+      "symbol": "sz002902",
+      "name": "铭普光磁",
+      "capYi": 37,
+      "turnover": 14.53
+    },
+    {
+      "symbol": "sz002623",
+      "name": "亚玛顿",
+      "capYi": 37.7,
+      "turnover": 14.03
+    },
+    {
+      "symbol": "sh603690",
+      "name": "至纯科技",
+      "capYi": 74,
+      "turnover": 7.22
+    },
+    {
+      "symbol": "sh603928",
+      "name": "兴业股份",
+      "capYi": 43.4,
+      "turnover": 12.17
+    },
+    {
+      "symbol": "sz000995",
+      "name": "皇台酒业",
+      "capYi": 26.1,
+      "turnover": 20.3
+    },
+    {
+      "symbol": "sh603708",
+      "name": "家家悦",
+      "capYi": 66.6,
+      "turnover": 7.82
+    },
+    {
+      "symbol": "sz002453",
+      "name": "华软科技",
+      "capYi": 31.6,
+      "turnover": 16.44
+    },
+    {
+      "symbol": "sz002696",
+      "name": "百洋股份",
+      "capYi": 24.7,
+      "turnover": 21.31
+    },
+    {
+      "symbol": "sz002187",
+      "name": "广百股份",
+      "capYi": 40,
+      "turnover": 13
+    },
+    {
+      "symbol": "sz002348",
+      "name": "高乐股份",
+      "capYi": 79.9,
+      "turnover": 6.64
+    },
+    {
+      "symbol": "sz002470",
+      "name": "金正大",
+      "capYi": 60.8,
+      "turnover": 8.54
+    },
+    {
+      "symbol": "sz002881",
+      "name": "美格智能",
+      "capYi": 76.1,
+      "turnover": 6.86
+    },
+    {
+      "symbol": "sz000560",
+      "name": "我爱我家",
+      "capYi": 60,
+      "turnover": 8.37
+    },
+    {
+      "symbol": "sz002421",
+      "name": "达实智能",
+      "capYi": 58.4,
+      "turnover": 8.53
+    },
+    {
+      "symbol": "sz001358",
+      "name": "兴欣新材",
+      "capYi": 18.1,
+      "turnover": 27.21
+    },
+    {
+      "symbol": "sh600345",
+      "name": "长江通信",
+      "capYi": 78.3,
+      "turnover": 6.31
+    },
+    {
+      "symbol": "sz002219",
+      "name": "新里程",
+      "capYi": 65.4,
+      "turnover": 7.21
+    },
+    {
+      "symbol": "sh603166",
+      "name": "福达股份",
+      "capYi": 74.6,
+      "turnover": 6.58
+    },
+    {
+      "symbol": "sh603396",
+      "name": "金辰股份",
+      "capYi": 37.5,
+      "turnover": 12.89
+    },
+    {
+      "symbol": "sh605287",
+      "name": "德才股份",
+      "capYi": 54.9,
+      "turnover": 8.86
+    },
+    {
+      "symbol": "sz002026",
+      "name": "山东威达",
+      "capYi": 57.8,
+      "turnover": 8.39
+    },
+    {
+      "symbol": "sz002196",
+      "name": "方正电机",
+      "capYi": 46,
+      "turnover": 10.36
+    },
+    {
+      "symbol": "sz002036",
+      "name": "联创电子",
+      "capYi": 58.5,
+      "turnover": 8.21
+    },
+    {
+      "symbol": "sh603206",
+      "name": "嘉环科技",
+      "capYi": 50.7,
+      "turnover": 9.45
+    },
+    {
+      "symbol": "sh600865",
+      "name": "百大集团",
+      "capYi": 37.8,
+      "turnover": 12.26
+    },
+    {
+      "symbol": "sz002585",
+      "name": "双星新材",
+      "capYi": 69.9,
+      "turnover": 6.73
+    },
+    {
+      "symbol": "sz002983",
+      "name": "芯瑞达",
+      "capYi": 37.2,
+      "turnover": 12.82
+    },
+    {
+      "symbol": "sz002990",
+      "name": "盛视科技",
+      "capYi": 47.8,
+      "turnover": 9.76
+    },
+    {
+      "symbol": "sh600892",
+      "name": "大晟文化",
+      "capYi": 26.7,
+      "turnover": 17.12
+    },
+    {
+      "symbol": "sh600229",
+      "name": "城市传媒",
+      "capYi": 39.5,
+      "turnover": 11.59
+    },
+    {
+      "symbol": "sz001283",
+      "name": "豪鹏科技",
+      "capYi": 54.2,
+      "turnover": 8.46
+    },
+    {
+      "symbol": "sh603703",
+      "name": "盛洋科技",
+      "capYi": 36.9,
+      "turnover": 12.12
+    },
+    {
+      "symbol": "sz002045",
+      "name": "国光电器",
+      "capYi": 54.3,
+      "turnover": 8.38
+    },
+    {
+      "symbol": "sz002713",
+      "name": "东易日盛",
+      "capYi": 43.8,
+      "turnover": 9.54
+    },
+    {
+      "symbol": "sh600802",
+      "name": "福建水泥",
+      "capYi": 24.1,
+      "turnover": 17.88
+    },
+    {
+      "symbol": "sz002728",
+      "name": "特一药业",
+      "capYi": 44.5,
+      "turnover": 9.71
+    },
+    {
+      "symbol": "sz002889",
+      "name": "东方嘉盛",
+      "capYi": 34,
+      "turnover": 12.58
+    },
+    {
+      "symbol": "sh600121",
+      "name": "郑州煤电",
+      "capYi": 52.5,
+      "turnover": 8.07
+    },
+    {
+      "symbol": "sz000521",
+      "name": "长虹美菱",
+      "capYi": 42.9,
+      "turnover": 9.83
+    },
+    {
+      "symbol": "sh603124",
+      "name": "江南新材",
+      "capYi": 58.1,
+      "turnover": 7.36
+    },
+    {
+      "symbol": "sz002757",
+      "name": "南兴股份",
+      "capYi": 45.5,
+      "turnover": 9.29
+    },
+    {
+      "symbol": "sz002842",
+      "name": "翔鹭钨业",
+      "capYi": 59.1,
+      "turnover": 7.1
+    },
+    {
+      "symbol": "sz002861",
+      "name": "瀛通通讯",
+      "capYi": 20.5,
+      "turnover": 20.85
+    },
+    {
+      "symbol": "sz001258",
+      "name": "立新能源",
+      "capYi": 78,
+      "turnover": 5.21
+    },
+    {
+      "symbol": "sh605179",
+      "name": "一鸣食品",
+      "capYi": 77.5,
+      "turnover": 5.22
+    },
+    {
+      "symbol": "sz001400",
+      "name": "江顺科技",
+      "capYi": 27.5,
+      "turnover": 15.09
+    },
+    {
+      "symbol": "sh603200",
+      "name": "上海洗霸",
+      "capYi": 74.1,
+      "turnover": 5.45
+    },
+    {
+      "symbol": "sh603330",
+      "name": "天洋新材",
+      "capYi": 34.8,
+      "turnover": 11.5
+    },
+    {
+      "symbol": "sz002959",
+      "name": "小熊电器",
+      "capYi": 53.1,
+      "turnover": 7.52
+    },
+    {
+      "symbol": "sh603068",
+      "name": "博通集成",
+      "capYi": 49.3,
+      "turnover": 8.14
+    },
+    {
+      "symbol": "sh603286",
+      "name": "日盈电子",
+      "capYi": 66,
+      "turnover": 6.09
+    },
+    {
+      "symbol": "sh600721",
+      "name": "百花医药",
+      "capYi": 32.3,
+      "turnover": 12.28
+    },
+    {
+      "symbol": "sz002229",
+      "name": "鸿博股份",
+      "capYi": 44.6,
+      "turnover": 8.9
+    },
+    {
+      "symbol": "sh603122",
+      "name": "合富中国",
+      "capYi": 39.5,
+      "turnover": 9.93
+    },
+    {
+      "symbol": "sz002943",
+      "name": "宇晶股份",
+      "capYi": 46.2,
+      "turnover": 8.57
+    },
+    {
+      "symbol": "sz000525",
+      "name": "红太阳",
+      "capYi": 47.6,
+      "turnover": 8.26
+    },
+    {
+      "symbol": "sh603538",
+      "name": "美诺华",
+      "capYi": 64.7,
+      "turnover": 6.05
+    },
+    {
+      "symbol": "sz002654",
+      "name": "万润科技",
+      "capYi": 78.6,
+      "turnover": 5
+    },
+    {
+      "symbol": "sz003032",
+      "name": "传智教育",
+      "capYi": 28,
+      "turnover": 13.87
+    },
+    {
+      "symbol": "sh603269",
+      "name": "海鸥股份",
+      "capYi": 57.4,
+      "turnover": 6.79
+    },
+    {
+      "symbol": "sz002115",
+      "name": "三维通信",
+      "capYi": 62.7,
+      "turnover": 6.12
+    },
+    {
+      "symbol": "sh600189",
+      "name": "泉阳泉",
+      "capYi": 65.6,
+      "turnover": 5.75
+    },
+    {
+      "symbol": "sh603496",
+      "name": "恒为科技",
+      "capYi": 66.5,
+      "turnover": 5.66
+    },
+    {
+      "symbol": "sh603683",
+      "name": "晶华新材",
+      "capYi": 42.2,
+      "turnover": 9.19
+    },
+    {
+      "symbol": "sz002922",
+      "name": "伊戈尔",
+      "capYi": 77.4,
+      "turnover": 4.92
+    },
+    {
+      "symbol": "sz002212",
+      "name": "天融信",
+      "capYi": 66.5,
+      "turnover": 5.66
+    },
+    {
+      "symbol": "sz002549",
+      "name": "凯美特气",
+      "capYi": 79.1,
+      "turnover": 4.68
+    },
+    {
+      "symbol": "sz002657",
+      "name": "中科金财",
+      "capYi": 46.5,
+      "turnover": 7.87
+    }
+  ]
+}
