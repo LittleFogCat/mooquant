@@ -176,6 +176,8 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.8, help="每次调用间隔（秒）")
     ap.add_argument("--limit", type=int, default=0, help="只处理前 N 只（控制额度）")
     ap.add_argument("--refresh", action="store_true", help="写前先删该标的旧数据")
+    ap.add_argument("--incremental", action="store_true",
+                    help="增量模式：只拉本地已有数据的最后日期之后的部分（妙想是周级数据量配额，全量回溯会一次用光）")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -202,7 +204,18 @@ def main():
     ok = fail = rows = 0
     for i, sym in enumerate(symbols, 1):
         try:
-            q = build_query(sym, names.get(sym, ""), args.start, end)
+            q_start = args.start
+            code = to_xtcode(sym)
+            if args.incremental and not args.refresh:
+                # 只补本地缺口：妙想按"数据量"计配额，全量回溯 4.8 年一次就耗尽
+                last = db_cache.get_latest_date(code, "1d", DIVIDEND_TYPE)
+                if last and last >= end:
+                    print("[{}/{}] {} 本地已到 {}，跳过".format(i, len(symbols), sym, last))
+                    ok += 1
+                    continue
+                if last and last > q_start:
+                    q_start = last
+            q = build_query(sym, names.get(sym, ""), q_start, end)
             payload = post_query(q)
             bars = parse_bars(payload)
             if not bars:
