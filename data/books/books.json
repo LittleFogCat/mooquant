@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-12-01T08:16:05.251Z",
+  "note": "逻辑分账：券商侧仍是单一模拟账户，台账只在本地记；资金口径为成本法。",
+  "books": [
+    {
+      "id": "book-1",
+      "name": "强势股回踩",
+      "capital": 500000,
+      "prompt": "data/books/book-1/strategy.md",
+      "enabled": true
+    },
+    {
+      "id": "book-2",
+      "name": "指数底仓 + 择时",
+      "capital": 500000,
+      "prompt": "data/books/book-2/strategy.md",
+      "enabled": true
+    }
+  ]
+}

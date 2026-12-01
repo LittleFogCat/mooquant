@@ -58,6 +58,9 @@ data/calendar/
 data/reports/
 data/executor/
 data/prescreen/
+data/books/*/ledger.jsonl
+data/books/*/context/
+data/books/*/orders/
 data/*.lock
 
 # Model artifacts (binary weights)

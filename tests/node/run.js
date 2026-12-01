@@ -19,6 +19,7 @@ const FILES = [
   "test-strategy-json.js",
   "test-trade-adapter-init.js",
   "test-quote-cache.js",
+  "test-book-guardrail.js",
   "test-sim-view.js",
   "test-full-day.js",
 ];

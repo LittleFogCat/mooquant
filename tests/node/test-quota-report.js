@@ -192,7 +192,7 @@ module.exports = {
         // 落盘可读回，且列表里能看到
         const back = rs.read(TEST_DATE);
         assert.ok(back && back.date === TEST_DATE);
-        assert.ok(rs.list(5).some((x) => x.date === TEST_DATE));
+        assert.ok(rs.list(200).some((x) => x.date === TEST_DATE), "列表里应能看到该日期（用大 limit 避免被真实日报挤出）");
 
         fs.unlinkSync(path.join(REPORT_DIR, TEST_DATE + ".json"));
       },
