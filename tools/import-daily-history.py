@@ -73,13 +73,13 @@ def to_secid(symbol):
 
 # ---------------------------------------------------------------- 数据源：东财
 
-def fetch_eastmoney(symbol, limit=5000, timeout=15, retries=3):
+def fetch_eastmoney(symbol, limit=5000, timeout=15, retries=3, fqt=1):
     """拉取前复权日线（fqt=1），返回 bars（未按日期过滤）"""
     secid = to_secid(symbol)
     if not secid:
         return []
     query = urllib.parse.urlencode({
-        "secid": secid, "klt": 101, "fqt": 1,
+        "secid": secid, "klt": 101, "fqt": fqt,
         "beg": 0, "end": 20500101, "lmt": limit,
         "fields1": "f1,f2,f3,f4,f5,f6",
         "fields2": "f51,f52,f53,f54,f55,f56,f57,f58",
@@ -188,7 +188,7 @@ def main():
     ap.add_argument("--end", default="")
     ap.add_argument("--limit", type=int, default=5000, help="每只最多取多少根")
     ap.add_argument("--sleep", type=float, default=0.25, help="每次请求间隔（秒），防 112 频控")
-    ap.add_argument("--dividend", choices=["front_ratio", "none"], default="",
+    ap.add_argument("--dividend", choices=["front_ratio", "none", "back"], default="",
                     help="复权口径；缺省时东财用 front_ratio、TDX 用 none")
     ap.add_argument("--refresh", action="store_true", help="先删除该标的旧数据再写入（前复权会随分红变化，必须整体替换）")
     ap.add_argument("--dry-run", action="store_true", help="只取数打印，不写库")
@@ -214,7 +214,8 @@ def main():
             if args.source == "tdx":
                 bars = fetch_tdx(sym, args.tdx_root, args.limit)
             else:
-                bars = fetch_eastmoney(sym, args.limit)
+                fqt = {"none": 0, "front_ratio": 1, "back": 2}.get(args.dividend, 1)
+                bars = fetch_eastmoney(sym, args.limit, fqt=fqt)
                 time.sleep(args.sleep)
             bars = in_range(bars, args.start, args.end)
             if not bars:

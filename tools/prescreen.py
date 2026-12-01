@@ -140,7 +140,7 @@ def main():
     ap.add_argument("--start", default="2024-01-01")
     ap.add_argument("--end", default="")
     ap.add_argument("--grid", default="", help="如 'ma_cross:fast=5,10;slow=20,30|momentum:lookback=10'")
-    ap.add_argument("--dividend", choices=["front_ratio", "none"], default="front_ratio",
+    ap.add_argument("--dividend", choices=["front_ratio", "none", "back"], default="front_ratio",
                     help="复权口径：东财数据用 front_ratio，本地通达信数据用 none")
     ap.add_argument("--capital", type=float, default=1000000)
     ap.add_argument("--commission", type=float, default=0.0003)
