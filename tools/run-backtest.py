@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--params", default="{}", help="策略参数 JSON")
     ap.add_argument("--start", default="2024-01-01")
     ap.add_argument("--end", default="")
+    ap.add_argument("--dividend", choices=["front_ratio", "none"], default="front_ratio")
     ap.add_argument("--capital", type=float, default=1000000)
     ap.add_argument("--commission", type=float, default=0.0003)
     ap.add_argument("--slippage", type=float, default=0.001)
@@ -87,6 +88,7 @@ def main():
         "startDate": args.start,
         "endDate": args.end or __import__("datetime").date.today().isoformat(),
         "initialCapital": args.capital,
+        "dividendType": args.dividend,
         "commission": args.commission,
         "slippage": args.slippage,
     }

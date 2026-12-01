@@ -183,6 +183,30 @@ def query_bars_by_date(code, period, start_date, end_date, dividend_type="front_
         conn.close()
 
 
+def delete_bars(code, period, dividend_type="front_ratio"):
+    """删除某标的某周期某口径的全部缓存行。
+
+    为什么需要：前复权价格会随分红送转**整体变化**，而 save_bars 用的是
+    INSERT OR IGNORE —— 旧价格永远不会被更新，增量写入会造成复权口径混杂
+    （同一根 bar 一半旧口径一半新口径）。所以"重新拉取"必须是整体替换。
+    """
+    init_db()
+    conn = _get_conn()
+    try:
+        cur = conn.execute(
+            "DELETE FROM kline_history WHERE code=? AND period=? AND dividend_type=?",
+            (code, period, dividend_type),
+        )
+        conn.execute(
+            "DELETE FROM kline_meta WHERE code=? AND period=? AND dividend_type=?",
+            (code, period, dividend_type),
+        )
+        conn.commit()
+        return cur.rowcount
+    finally:
+        conn.close()
+
+
 def save_bars(code, period, bars, dividend_type="front_ratio", spec_version=CACHE_SPEC_VERSION):
     """保存K线数据到数据库（已存在的自动跳过），并记录数据规格版本
 

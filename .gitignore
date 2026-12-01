@@ -53,6 +53,7 @@ data/strategies/*
 data/strategies/user/*
 !data/strategies/user/verify_order_once.py
 !data/strategies/user/strong_pullback.py
+!data/strategies/user/strong_pullback2.py
 data/calendar/
 data/reports/
 data/executor/

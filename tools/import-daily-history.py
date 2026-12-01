@@ -188,6 +188,9 @@ def main():
     ap.add_argument("--end", default="")
     ap.add_argument("--limit", type=int, default=5000, help="每只最多取多少根")
     ap.add_argument("--sleep", type=float, default=0.25, help="每次请求间隔（秒），防 112 频控")
+    ap.add_argument("--dividend", choices=["front_ratio", "none"], default="",
+                    help="复权口径；缺省时东财用 front_ratio、TDX 用 none")
+    ap.add_argument("--refresh", action="store_true", help="先删除该标的旧数据再写入（前复权会随分红变化，必须整体替换）")
     ap.add_argument("--dry-run", action="store_true", help="只取数打印，不写库")
     ap.add_argument("--skip-existing", action="store_true", help="缓存里已覆盖到目标区间的标的跳过")
     args = ap.parse_args()
@@ -219,6 +222,7 @@ def main():
                 fail += 1
                 continue
             code = to_xtcode(sym)
+            div = args.dividend or ("none" if args.source == "tdx" else DIVIDEND_TYPE)
             if args.skip_existing and not args.dry_run:
                 latest = db_cache.get_latest_date(code, "1d", DIVIDEND_TYPE)
                 if latest and latest >= bars[-1]["date"] and bars[0]["date"] >= args.start:
@@ -229,7 +233,9 @@ def main():
                 print("[{}/{}] {} 取到 {} 根 {}~{}".format(
                     i, len(symbols), sym, len(bars), bars[0]["date"], bars[-1]["date"]))
             else:
-                added = db_cache.save_bars(code, "1d", bars, dividend_type=DIVIDEND_TYPE,
+                if args.refresh:
+                    db_cache.delete_bars(code, "1d", div)
+                added = db_cache.save_bars(code, "1d", bars, dividend_type=div,
                                            spec_version=DATA_SPEC_VERSION)
                 total_rows += added
                 print("[{}/{}] {} 取到 {} 根({}~{}), 新入库 {} 根".format(
